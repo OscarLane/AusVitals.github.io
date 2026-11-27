@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.4.550">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>GDP — AusVitals</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./logo.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="site_libs/plotly-binding-4.10.4/plotly.js"></script>
+<script src="site_libs/typedarray-0.1/typedarray.min.js"></script>
+<script src="site_libs/jquery-3.5.1/jquery.min.js"></script>
+<link href="site_libs/crosstalk-1.2.0/css/crosstalk.min.css" rel="stylesheet">
+<script src="site_libs/crosstalk-1.2.0/js/crosstalk.min.js"></script>
+<link href="site_libs/plotly-htmlwidgets-css-2.11.1/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="site_libs/plotly-main-2.11.1/plotly-latest.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&amp;display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./logo.svg" alt="" class="navbar-logo">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">AusVitals</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./gdp.html" aria-current="page"> 
+<span class="menu-text">GDP</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./labour.html"> 
+<span class="menu-text">Labour</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./inflation.html"> 
+<span class="menu-text">Inflation</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./calendar.html"> 
+<span class="menu-text">Calendar</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+          <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content">
+
+
+
+
+<section id="gdp" class="level2">
+<h2 class="anchored" data-anchor-id="gdp">GDP</h2>
+<div class="table-card">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<div id="xfdgmydyri" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#xfdgmydyri table {
+  font-family: Literata, Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#xfdgmydyri thead, #xfdgmydyri tbody, #xfdgmydyri tfoot, #xfdgmydyri tr, #xfdgmydyri td, #xfdgmydyri th {
+  border-style: none;
+}
+
+#xfdgmydyri p {
+  margin: 0;
+  padding: 0;
+}
+
+#xfdgmydyri .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 14px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#xfdgmydyri .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#xfdgmydyri .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#xfdgmydyri .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#xfdgmydyri .gt_heading {
+  background-color: #FFFFFF;
+  text-align: left;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#xfdgmydyri .gt_bottom_border {
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#xfdgmydyri .gt_col_headings {
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 1.5px;
+  border-bottom-color: #222222;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#xfdgmydyri .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: 600;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#xfdgmydyri .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: 600;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#xfdgmydyri .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#xfdgmydyri .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#xfdgmydyri .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 1.5px;
+  border-bottom-color: #222222;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#xfdgmydyri .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#xfdgmydyri .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: rgba(255, 255, 255, 0);
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-color: #DDDDDD;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#xfdgmydyri .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: rgba(255, 255, 255, 0);
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-color: #DDDDDD;
+  vertical-align: middle;
+}
+
+#xfdgmydyri .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#xfdgmydyri .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#xfdgmydyri .gt_row {
+  padding-top: 5px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: none;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#xfdgmydyri .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xfdgmydyri .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#xfdgmydyri .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#xfdgmydyri .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#xfdgmydyri .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xfdgmydyri .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#xfdgmydyri .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#xfdgmydyri .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#xfdgmydyri .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xfdgmydyri .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#xfdgmydyri .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#xfdgmydyri .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#xfdgmydyri .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 1.5px;
+  border-bottom-color: #222222;
+}
+
+#xfdgmydyri .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#xfdgmydyri .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xfdgmydyri .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#xfdgmydyri .gt_sourcenote {
+  font-size: 12px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xfdgmydyri .gt_left {
+  text-align: left;
+}
+
+#xfdgmydyri .gt_center {
+  text-align: center;
+}
+
+#xfdgmydyri .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#xfdgmydyri .gt_font_normal {
+  font-weight: normal;
+}
+
+#xfdgmydyri .gt_font_bold {
+  font-weight: bold;
+}
+
+#xfdgmydyri .gt_font_italic {
+  font-style: italic;
+}
+
+#xfdgmydyri .gt_super {
+  font-size: 65%;
+}
+
+#xfdgmydyri .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#xfdgmydyri .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#xfdgmydyri .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#xfdgmydyri .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#xfdgmydyri .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#xfdgmydyri .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#xfdgmydyri .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#xfdgmydyri .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#xfdgmydyri div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table table table-sm table-striped small" data-quarto-postprocess="true" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+<thead>
+<tr class="header gt_heading">
+<th colspan="5" class="gt_heading gt_title gt_font_normal gt_bottom_border"><strong>Real growth &amp; contributions · through Jun qtr 2026</strong></th>
+</tr>
+<tr class="odd gt_col_headings">
+<th id="label" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Component</th>
+<th id="latest" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">1-qtr</th>
+<th id="year" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">4-qtr</th>
+<th id="contrib_q" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Contrib. 1q</th>
+<th id="contrib_4q" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Contrib. 4q</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd gt_group_heading_row">
+<td colspan="5" id="Expenditure" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Expenditure</td>
+</tr>
+<tr class="even gt_row_group_first">
+<td class="gt_row gt_left" headers="Expenditure  label">Real GDP</td>
+<td class="gt_row gt_right" headers="Expenditure  latest">0.4</td>
+<td class="gt_row gt_right" headers="Expenditure  year">2.1</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_q">–</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_4q">–</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Expenditure  label">Household consumption</td>
+<td class="gt_row gt_right" headers="Expenditure  latest">0.4</td>
+<td class="gt_row gt_right" headers="Expenditure  year">1.8</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_q">0.2</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_4q">0.9</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Expenditure  label">Private investment</td>
+<td class="gt_row gt_right" headers="Expenditure  latest" style="color: #C00000">0.0</td>
+<td class="gt_row gt_right" headers="Expenditure  year">8.4</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_q">0.0</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_4q">1.5</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Expenditure  label" style="text-indent: 16px">New business investment</td>
+<td class="gt_row gt_right" headers="Expenditure  latest" style="color: #C00000">−0.5</td>
+<td class="gt_row gt_right" headers="Expenditure  year">10.5</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_q">0.0</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_4q">1.3</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Expenditure  label" style="text-indent: 32px">Machinery &amp; equipment</td>
+<td class="gt_row gt_right" headers="Expenditure  latest" style="color: #C00000">−6.6</td>
+<td class="gt_row gt_right" headers="Expenditure  year">15.9</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_q" style="color: #C00000">−0.3</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_4q">0.6</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Expenditure  label" style="text-indent: 32px">Non-dwelling construction</td>
+<td class="gt_row gt_right" headers="Expenditure  latest">4.1</td>
+<td class="gt_row gt_right" headers="Expenditure  year">7.6</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_q">0.2</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_4q">0.4</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Expenditure  label" style="text-indent: 32px">Intellectual property</td>
+<td class="gt_row gt_right" headers="Expenditure  latest">2.2</td>
+<td class="gt_row gt_right" headers="Expenditure  year">8.4</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_q">0.1</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_4q">0.3</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Expenditure  label" style="text-indent: 16px">Dwelling investment</td>
+<td class="gt_row gt_right" headers="Expenditure  latest">1.6</td>
+<td class="gt_row gt_right" headers="Expenditure  year">5.8</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_q">0.1</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_4q">0.3</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Expenditure  label">Change in inventories</td>
+<td class="gt_row gt_right" headers="Expenditure  latest">–</td>
+<td class="gt_row gt_right" headers="Expenditure  year">–</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_q" style="color: #C00000">−0.1</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_4q" style="color: #C00000">−0.2</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Expenditure  label">Public final demand</td>
+<td class="gt_row gt_right" headers="Expenditure  latest">0.2</td>
+<td class="gt_row gt_right" headers="Expenditure  year">2.1</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_q">0.0</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_4q">0.7</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Expenditure  label" style="text-indent: 16px">Government consumption</td>
+<td class="gt_row gt_right" headers="Expenditure  latest">0.6</td>
+<td class="gt_row gt_right" headers="Expenditure  year">2.0</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_q">0.1</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_4q">0.5</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Expenditure  label" style="text-indent: 16px">Public investment</td>
+<td class="gt_row gt_right" headers="Expenditure  latest" style="color: #C00000">−1.3</td>
+<td class="gt_row gt_right" headers="Expenditure  year">2.4</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_q" style="color: #C00000">−0.1</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_4q">0.2</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Expenditure  label">Net exports</td>
+<td class="gt_row gt_right" headers="Expenditure  latest">–</td>
+<td class="gt_row gt_right" headers="Expenditure  year">–</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_q">0.1</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_4q" style="color: #C00000">−0.8</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Expenditure  label" style="text-indent: 16px">Exports</td>
+<td class="gt_row gt_right" headers="Expenditure  latest">0.8</td>
+<td class="gt_row gt_right" headers="Expenditure  year">2.9</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_q">0.2</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_4q">0.7</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Expenditure  label" style="text-indent: 16px">Imports</td>
+<td class="gt_row gt_right" headers="Expenditure  latest">0.5</td>
+<td class="gt_row gt_right" headers="Expenditure  year">6.7</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_q" style="color: #C00000">−0.1</td>
+<td class="gt_row gt_right" headers="Expenditure  contrib_4q" style="color: #C00000">−1.5</td>
+</tr>
+<tr class="odd gt_group_heading_row">
+<td colspan="5" id="Other measures" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Other measures</td>
+</tr>
+<tr class="even gt_row_group_first">
+<td class="gt_row gt_left" headers="Other measures  label">Real GDP per capita</td>
+<td class="gt_row gt_right" headers="Other measures  latest">0.0</td>
+<td class="gt_row gt_right" headers="Other measures  year">0.7</td>
+<td class="gt_row gt_right" headers="Other measures  contrib_q">–</td>
+<td class="gt_row gt_right" headers="Other measures  contrib_4q">–</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Other measures  label">Private final demand</td>
+<td class="gt_row gt_right" headers="Other measures  latest">0.3</td>
+<td class="gt_row gt_right" headers="Other measures  year">3.5</td>
+<td class="gt_row gt_right" headers="Other measures  contrib_q">–</td>
+<td class="gt_row gt_right" headers="Other measures  contrib_4q">–</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Other measures  label">Domestic final demand</td>
+<td class="gt_row gt_right" headers="Other measures  latest">0.3</td>
+<td class="gt_row gt_right" headers="Other measures  year">3.1</td>
+<td class="gt_row gt_right" headers="Other measures  contrib_q">–</td>
+<td class="gt_row gt_right" headers="Other measures  contrib_4q">–</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Other measures  label">Real gross domestic income</td>
+<td class="gt_row gt_right" headers="Other measures  latest">0.0</td>
+<td class="gt_row gt_right" headers="Other measures  year">2.0</td>
+<td class="gt_row gt_right" headers="Other measures  contrib_q">–</td>
+<td class="gt_row gt_right" headers="Other measures  contrib_4q">–</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Other measures  label">Terms of trade</td>
+<td class="gt_row gt_right" headers="Other measures  latest" style="color: #C00000">−1.6</td>
+<td class="gt_row gt_right" headers="Other measures  year" style="color: #C00000">−0.5</td>
+<td class="gt_row gt_right" headers="Other measures  contrib_q">–</td>
+<td class="gt_row gt_right" headers="Other measures  contrib_4q">–</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Other measures  label">Nominal GDP</td>
+<td class="gt_row gt_right" headers="Other measures  latest">0.8</td>
+<td class="gt_row gt_right" headers="Other measures  year">5.3</td>
+<td class="gt_row gt_right" headers="Other measures  contrib_q">–</td>
+<td class="gt_row gt_right" headers="Other measures  contrib_4q">–</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Other measures  label">GDP price deflator</td>
+<td class="gt_row gt_right" headers="Other measures  latest">0.4</td>
+<td class="gt_row gt_right" headers="Other measures  year">3.0</td>
+<td class="gt_row gt_right" headers="Other measures  contrib_q">–</td>
+<td class="gt_row gt_right" headers="Other measures  contrib_4q">–</td>
+</tr>
+</tbody><tfoot class="gt_sourcenotes">
+<tr class="even">
+<td colspan="5" class="gt_sourcenote">Growth is the percent change in chain volume terms, seasonally adjusted. Contributions are percentage points of real GDP growth; the 4-quarter contribution is the sum of the last four quarterly contributions. Australian quarterly growth is not annualised.</td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="chart-grid">
+<div class="chart-card">
+<div class="chart-title">Real GDP Growth</div>
+<div class="chart-meta">
+<span>Percent change</span>
+<span class="chart-through">Through Jun qtr 2026</span>
+</div>
+<div id="htmlwidget-8ea06bc2572fb8f74e70" style="width:100%;height:280px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-8ea06bc2572fb8f74e70">{"x":{"visdat":{"172be25be50f0":["function () ","plotlyVisDat"]},"cur_data":"172be25be50f0","attrs":{"172be25be50f0":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[0.34458777341559443,0.16887032756074394,0.27274269338246615,0.44057308631166858,0.3922501418305524,0.78040496292230976,0.50363452108723727,0.91243129523108646,0.28622808116323117,0.41950271269806105],"type":"bar","name":"1-quarter","marker":{"color":"#4472C4"},"hovertemplate":"%{y:.1f}","inherit":true},"172be25be50f0.1":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[1.0995551751573185,0.91930203922274689,0.82090579406590702,1.2322303234249432,1.2803143104560988,1.8986343521877336,2.1332700198102073,2.6130803233736843,2.5047128925018924,2.1376357652061362],"type":"scatter","mode":"lines","name":"4-quarter","line":{"color":"#ED7D31","width":2.2000000000000002},"hovertemplate":"%{y:.1f}","inherit":true}},"layout":{"height":280,"margin":{"b":28,"l":36,"t":26,"r":16},"font":{"family":"Literata, Georgia, serif","size":11,"color":"#222222"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","hovermode":"x unified","hoverlabel":{"font":{"family":"Literata, Georgia, serif"}},"bargap":0.20000000000000001,"showlegend":false,"legend":{"orientation":"h","x":0,"y":-0.14999999999999999,"xanchor":"left","yanchor":"top","font":{"size":11}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false,"zeroline":false,"showline":true,"linecolor":"#BBBBBB","ticks":"outside","tickcolor":"#BBBBBB","tickfont":{"size":11,"color":"#222222"},"hoverformat":"%b qtr %Y","tickvals":["2024-03-01","2024-09-01","2025-03-01","2025-09-01","2026-03-01"],"ticktext":["Mar 2024","Sep","Mar 2025","Sep","Mar 2026"],"tickmode":"array"},"yaxis":{"domain":[0,1],"automargin":true,"title":"","gridcolor":"#EBEBEB","zeroline":true,"zerolinecolor":"#9A9A9A","ticksuffix":"","tickfont":{"size":11,"color":"#222222"}},"annotations":[{"xref":"paper","yref":"paper","x":0.01,"y":1,"xanchor":"left","yanchor":"bottom","text":"1-quarter","showarrow":false,"font":{"size":11,"color":"#4472C4","family":"Literata, Georgia, serif"}},{"xref":"paper","yref":"paper","x":0.17250000000000001,"y":1,"xanchor":"left","yanchor":"bottom","text":"4-quarter","showarrow":false,"font":{"size":11,"color":"#ED7D31","family":"Literata, Georgia, serif"}},{"x":"2026-06-01","y":0.41950271269806105,"text":"<b>0.4<\/b>","xanchor":"center","yanchor":"bottom","xshift":0,"showarrow":false,"font":{"size":11,"color":"#4472C4"}}]},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"data":[{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[0.34458777341559443,0.16887032756074394,0.27274269338246615,0.44057308631166858,0.3922501418305524,0.78040496292230976,0.50363452108723727,0.91243129523108646,0.28622808116323117,0.41950271269806105],"type":"bar","name":"1-quarter","marker":{"color":"#4472C4","line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[1.0995551751573185,0.91930203922274689,0.82090579406590702,1.2322303234249432,1.2803143104560988,1.8986343521877336,2.1332700198102073,2.6130803233736843,2.5047128925018924,2.1376357652061362],"type":"scatter","mode":"lines","name":"4-quarter","line":{"color":"#ED7D31","width":2.2000000000000002},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"marker":{"color":"rgba(255,127,14,1)","line":{"color":"rgba(255,127,14,1)"}},"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="chart-foot">
+<span>
+<span class="chart-source">Australian Bureau of Statistics.</span>
+</span>
+<span class="chart-brand">ausvitals</span>
+</div>
+</div>
+<div class="chart-card">
+<div class="chart-title">Contributions to Real GDP Growth</div>
+<div class="chart-meta">
+<span>Percentage points</span>
+<span class="chart-through">Through Jun qtr 2026</span>
+</div>
+<div id="htmlwidget-aa390386e24c18a54e3e" style="width:100%;height:320px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-aa390386e24c18a54e3e">{"x":{"visdat":{"172be71b3cfeb":["function () ","plotlyVisDat"],"172be5417879e":["function () ","data"],"172be54c8c133":["function () ","data"],"172be480426c1":["function () ","data"],"172be88c6dd7":["function () ","data"],"172be3b7f42a3":["function () ","data"],"172be1feff9d9":["function () ","data"]},"cur_data":"172be1feff9d9","attrs":{"172be5417879e":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","name":"Consumption","marker":{"color":"#4472C4"},"hovertemplate":"%{y:.2f} ppt","inherit":true},"172be54c8c133":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","name":"Private investment","marker":{"color":"#ED7D31"},"hovertemplate":"%{y:.2f} ppt","inherit":true},"172be480426c1":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","name":"Public demand","marker":{"color":"#D4A017"},"hovertemplate":"%{y:.2f} ppt","inherit":true},"172be88c6dd7":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","name":"Net exports","marker":{"color":"#C00000"},"hovertemplate":"%{y:.2f} ppt","inherit":true},"172be3b7f42a3":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","name":"Inventories & other","marker":{"color":"#7B3F98"},"hovertemplate":"%{y:.2f} ppt","inherit":true},"172be1feff9d9":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"lines","name":"Real GDP growth","line":{"color":"#111111","width":2},"hovertemplate":"%{y:.1f}%","inherit":true}},"layout":{"height":320,"margin":{"b":10,"l":36,"t":26,"r":16},"font":{"family":"Literata, Georgia, serif","size":11,"color":"#222222"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","hovermode":"x unified","hoverlabel":{"font":{"family":"Literata, Georgia, serif"}},"bargap":0.29999999999999999,"showlegend":true,"legend":{"orientation":"h","x":0,"y":-0.14999999999999999,"xanchor":"left","yanchor":"top","font":{"size":11}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false,"zeroline":false,"showline":true,"linecolor":"#BBBBBB","ticks":"outside","tickcolor":"#BBBBBB","tickfont":{"size":11,"color":"#222222"},"hoverformat":"%b qtr %Y","tickvals":["2024-03-01","2024-09-01","2025-03-01","2025-09-01","2026-03-01"],"ticktext":["Mar 2024","Sep","Mar 2025","Sep","Mar 2026"],"tickmode":"array"},"yaxis":{"domain":[0,1],"automargin":true,"title":"","gridcolor":"#EBEBEB","zeroline":true,"zerolinecolor":"#9A9A9A","ticksuffix":"","tickfont":{"size":11,"color":"#222222"}},"barmode":"relative"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"data":[{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[0.29999999999999999,-0.20000000000000001,0.10000000000000001,0.29999999999999999,0.29999999999999999,0.5,0.29999999999999999,0.20000000000000001,0.20000000000000001,0.20000000000000001],"type":"bar","name":"Consumption","marker":{"color":"#4472C4","line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[0,0.10000000000000001,0,0.10000000000000001,0.10000000000000001,0,0.59999999999999998,0.10000000000000001,0.80000000000000004,0],"type":"bar","name":"Private investment","marker":{"color":"#ED7D31","line":{"color":"rgba(255,127,14,1)"}},"hovertemplate":["%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt"],"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[0.30000000000000004,0.40000000000000002,0.69999999999999996,0,0,0,0.5,0.30000000000000004,-0.10000000000000001,0],"type":"bar","name":"Public demand","marker":{"color":"#D4A017","line":{"color":"rgba(44,160,44,1)"}},"hovertemplate":["%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt"],"error_y":{"color":"rgba(44,160,44,1)"},"error_x":{"color":"rgba(44,160,44,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[-0.60000000000000009,-0.29999999999999999,0,0,-0.10000000000000001,-0.10000000000000003,-0.099999999999999978,0,-0.80000000000000004,0.10000000000000001],"type":"bar","name":"Net exports","marker":{"color":"#C00000","line":{"color":"rgba(214,39,40,1)"}},"hovertemplate":["%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt"],"error_y":{"color":"rgba(214,39,40,1)"},"error_x":{"color":"rgba(214,39,40,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[0.40000000000000002,0.19999999999999998,-0.5,-0.10000000000000001,0,0.20000000000000001,-0.60000000000000009,0.30000000000000004,0.10000000000000001,0.10000000000000001],"type":"bar","name":"Inventories & other","marker":{"color":"#7B3F98","line":{"color":"rgba(148,103,189,1)"}},"hovertemplate":["%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt","%{y:.2f} ppt"],"error_y":{"color":"rgba(148,103,189,1)"},"error_x":{"color":"rgba(148,103,189,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[0.34458777341559443,0.16887032756074394,0.27274269338246615,0.44057308631166858,0.3922501418305524,0.78040496292230976,0.50363452108723727,0.91243129523108646,0.28622808116323117,0.41950271269806105],"type":"scatter","mode":"lines","name":"Real GDP growth","line":{"color":"#111111","width":2},"hovertemplate":["%{y:.1f}%","%{y:.1f}%","%{y:.1f}%","%{y:.1f}%","%{y:.1f}%","%{y:.1f}%","%{y:.1f}%","%{y:.1f}%","%{y:.1f}%","%{y:.1f}%"],"marker":{"color":"rgba(140,86,75,1)","line":{"color":"rgba(140,86,75,1)"}},"error_y":{"color":"rgba(140,86,75,1)"},"error_x":{"color":"rgba(140,86,75,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="chart-foot">
+<span>
+<span class="chart-source">Australian Bureau of Statistics.</span>
+</span>
+<span class="chart-brand">ausvitals</span>
+</div>
+</div>
+<div class="chart-card">
+<div class="chart-title">Real Private Final Demand</div>
+<div class="chart-meta">
+<span>Percent change</span>
+<span class="chart-through">Through Jun qtr 2026</span>
+</div>
+<div id="htmlwidget-c799a0f0de630ee3285d" style="width:100%;height:280px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-c799a0f0de630ee3285d">{"x":{"visdat":{"172be43fc25f0":["function () ","plotlyVisDat"]},"cur_data":"172be43fc25f0","attrs":{"172be43fc25f0":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[0.42084125526051785,-0.13231790333559923,0.057513132165176728,0.66932352340076662,0.58070682975519539,0.73672569162648305,1.2128434928890819,0.54110567851641811,1.4459847771645107,0.29255550366249494],"type":"bar","name":"1-quarter","marker":{"color":"#4472C4"},"hovertemplate":"%{y:.1f}","inherit":true},"172be43fc25f0.1":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[1.3739220071208536,0.45083887698966763,0.52065611658589361,1.0172822627160238,1.1780973451327448,2.0585441083121436,3.2369796988895638,3.1054915495102309,3.992489771202945,3.5339642095332691],"type":"scatter","mode":"lines","name":"4-quarter","line":{"color":"#ED7D31","width":2.2000000000000002},"hovertemplate":"%{y:.1f}","inherit":true}},"layout":{"height":280,"margin":{"b":28,"l":36,"t":26,"r":16},"font":{"family":"Literata, Georgia, serif","size":11,"color":"#222222"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","hovermode":"x unified","hoverlabel":{"font":{"family":"Literata, Georgia, serif"}},"bargap":0.20000000000000001,"showlegend":false,"legend":{"orientation":"h","x":0,"y":-0.14999999999999999,"xanchor":"left","yanchor":"top","font":{"size":11}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false,"zeroline":false,"showline":true,"linecolor":"#BBBBBB","ticks":"outside","tickcolor":"#BBBBBB","tickfont":{"size":11,"color":"#222222"},"hoverformat":"%b qtr %Y","tickvals":["2024-03-01","2024-09-01","2025-03-01","2025-09-01","2026-03-01"],"ticktext":["Mar 2024","Sep","Mar 2025","Sep","Mar 2026"],"tickmode":"array"},"yaxis":{"domain":[0,1],"automargin":true,"title":"","gridcolor":"#EBEBEB","zeroline":true,"zerolinecolor":"#9A9A9A","ticksuffix":"","tickfont":{"size":11,"color":"#222222"}},"annotations":[{"xref":"paper","yref":"paper","x":0.01,"y":1,"xanchor":"left","yanchor":"bottom","text":"1-quarter","showarrow":false,"font":{"size":11,"color":"#4472C4","family":"Literata, Georgia, serif"}},{"xref":"paper","yref":"paper","x":0.17250000000000001,"y":1,"xanchor":"left","yanchor":"bottom","text":"4-quarter","showarrow":false,"font":{"size":11,"color":"#ED7D31","family":"Literata, Georgia, serif"}},{"x":"2026-06-01","y":0.29255550366249494,"text":"<b>0.3<\/b>","xanchor":"center","yanchor":"bottom","xshift":0,"showarrow":false,"font":{"size":11,"color":"#4472C4"}}]},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"data":[{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[0.42084125526051785,-0.13231790333559923,0.057513132165176728,0.66932352340076662,0.58070682975519539,0.73672569162648305,1.2128434928890819,0.54110567851641811,1.4459847771645107,0.29255550366249494],"type":"bar","name":"1-quarter","marker":{"color":"#4472C4","line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[1.3739220071208536,0.45083887698966763,0.52065611658589361,1.0172822627160238,1.1780973451327448,2.0585441083121436,3.2369796988895638,3.1054915495102309,3.992489771202945,3.5339642095332691],"type":"scatter","mode":"lines","name":"4-quarter","line":{"color":"#ED7D31","width":2.2000000000000002},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"marker":{"color":"rgba(255,127,14,1)","line":{"color":"rgba(255,127,14,1)"}},"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="chart-foot">
+<span>
+<span class="chart-note">
+Household consumption plus private investment.
+<br>
+</span>
+<span class="chart-source">Australian Bureau of Statistics.</span>
+</span>
+<span class="chart-brand">ausvitals</span>
+</div>
+</div>
+<div class="chart-card">
+<div class="chart-title">Real Household Consumption</div>
+<div class="chart-meta">
+<span>Percent change</span>
+<span class="chart-through">Through Jun qtr 2026</span>
+</div>
+<div id="htmlwidget-dbf75978af1c4c6bd2ef" style="width:100%;height:280px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-dbf75978af1c4c6bd2ef">{"x":{"visdat":{"172be5f1ed26e":["function () ","plotlyVisDat"]},"cur_data":"172be5f1ed26e","attrs":{"172be5f1ed26e":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[0.59108115808876871,-0.36129360452512582,0.11429267627613982,0.67048559499076621,0.50886923384672045,0.99024928050859273,0.48601639525551743,0.45516497966855418,0.42023652349785223,0.41316303295793055],"type":"bar","name":"1-quarter","marker":{"color":"#4472C4"},"hovertemplate":"%{y:.1f}","inherit":true},"172be5f1ed26e.1":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[0.93325164828752527,0.19531647372383887,0.39649755643471618,1.0149849104219788,0.93242653455845037,2.3015180039973382,2.6813628764237762,2.4617412653229254,2.3713864349021341,1.7864079872285998],"type":"scatter","mode":"lines","name":"4-quarter","line":{"color":"#ED7D31","width":2.2000000000000002},"hovertemplate":"%{y:.1f}","inherit":true}},"layout":{"height":280,"margin":{"b":28,"l":36,"t":26,"r":16},"font":{"family":"Literata, Georgia, serif","size":11,"color":"#222222"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","hovermode":"x unified","hoverlabel":{"font":{"family":"Literata, Georgia, serif"}},"bargap":0.20000000000000001,"showlegend":false,"legend":{"orientation":"h","x":0,"y":-0.14999999999999999,"xanchor":"left","yanchor":"top","font":{"size":11}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false,"zeroline":false,"showline":true,"linecolor":"#BBBBBB","ticks":"outside","tickcolor":"#BBBBBB","tickfont":{"size":11,"color":"#222222"},"hoverformat":"%b qtr %Y","tickvals":["2024-03-01","2024-09-01","2025-03-01","2025-09-01","2026-03-01"],"ticktext":["Mar 2024","Sep","Mar 2025","Sep","Mar 2026"],"tickmode":"array"},"yaxis":{"domain":[0,1],"automargin":true,"title":"","gridcolor":"#EBEBEB","zeroline":true,"zerolinecolor":"#9A9A9A","ticksuffix":"","tickfont":{"size":11,"color":"#222222"}},"annotations":[{"xref":"paper","yref":"paper","x":0.01,"y":1,"xanchor":"left","yanchor":"bottom","text":"1-quarter","showarrow":false,"font":{"size":11,"color":"#4472C4","family":"Literata, Georgia, serif"}},{"xref":"paper","yref":"paper","x":0.17250000000000001,"y":1,"xanchor":"left","yanchor":"bottom","text":"4-quarter","showarrow":false,"font":{"size":11,"color":"#ED7D31","family":"Literata, Georgia, serif"}},{"x":"2026-06-01","y":0.41316303295793055,"text":"<b>0.4<\/b>","xanchor":"center","yanchor":"bottom","xshift":0,"showarrow":false,"font":{"size":11,"color":"#4472C4"}}]},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"data":[{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[0.59108115808876871,-0.36129360452512582,0.11429267627613982,0.67048559499076621,0.50886923384672045,0.99024928050859273,0.48601639525551743,0.45516497966855418,0.42023652349785223,0.41316303295793055],"type":"bar","name":"1-quarter","marker":{"color":"#4472C4","line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[0.93325164828752527,0.19531647372383887,0.39649755643471618,1.0149849104219788,0.93242653455845037,2.3015180039973382,2.6813628764237762,2.4617412653229254,2.3713864349021341,1.7864079872285998],"type":"scatter","mode":"lines","name":"4-quarter","line":{"color":"#ED7D31","width":2.2000000000000002},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"marker":{"color":"rgba(255,127,14,1)","line":{"color":"rgba(255,127,14,1)"}},"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="chart-foot">
+<span>
+<span class="chart-source">Australian Bureau of Statistics.</span>
+</span>
+<span class="chart-brand">ausvitals</span>
+</div>
+</div>
+<div class="chart-card">
+<div class="chart-title">Real New Business Investment</div>
+<div class="chart-meta">
+<span>Percent change</span>
+<span class="chart-through">Through Jun qtr 2026</span>
+</div>
+<div id="htmlwidget-3ab94756545cb102e231" style="width:100%;height:280px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-3ab94756545cb102e231">{"x":{"visdat":{"172be6089648b":["function () ","plotlyVisDat"]},"cur_data":"172be6089648b","attrs":{"172be6089648b":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[-0.55677428585053645,0.28174417628792359,-0.59777150781885613,0.23934378908880838,0.37675629626963136,-0.45064967665586764,3.8928914505283352,0.62296294584036627,6.1991017792122793,-0.46832075104371595],"type":"bar","name":"1-quarter","marker":{"color":"#4472C4"},"hovertemplate":"%{y:.1f}","inherit":true},"172be6089648b.1":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[3.9079629260514226,1.9054580896686213,0.64031955456032019,-0.63546187228766815,0.29733002433789402,-0.43517765769212069,4.062830751467339,4.4610825144283162,10.520339003311129,10.500720461095092],"type":"scatter","mode":"lines","name":"4-quarter","line":{"color":"#ED7D31","width":2.2000000000000002},"hovertemplate":"%{y:.1f}","inherit":true}},"layout":{"height":280,"margin":{"b":28,"l":36,"t":26,"r":16},"font":{"family":"Literata, Georgia, serif","size":11,"color":"#222222"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","hovermode":"x unified","hoverlabel":{"font":{"family":"Literata, Georgia, serif"}},"bargap":0.20000000000000001,"showlegend":false,"legend":{"orientation":"h","x":0,"y":-0.14999999999999999,"xanchor":"left","yanchor":"top","font":{"size":11}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false,"zeroline":false,"showline":true,"linecolor":"#BBBBBB","ticks":"outside","tickcolor":"#BBBBBB","tickfont":{"size":11,"color":"#222222"},"hoverformat":"%b qtr %Y","tickvals":["2024-03-01","2024-09-01","2025-03-01","2025-09-01","2026-03-01"],"ticktext":["Mar 2024","Sep","Mar 2025","Sep","Mar 2026"],"tickmode":"array"},"yaxis":{"domain":[0,1],"automargin":true,"title":"","gridcolor":"#EBEBEB","zeroline":true,"zerolinecolor":"#9A9A9A","ticksuffix":"","tickfont":{"size":11,"color":"#222222"}},"annotations":[{"xref":"paper","yref":"paper","x":0.01,"y":1,"xanchor":"left","yanchor":"bottom","text":"1-quarter","showarrow":false,"font":{"size":11,"color":"#4472C4","family":"Literata, Georgia, serif"}},{"xref":"paper","yref":"paper","x":0.17250000000000001,"y":1,"xanchor":"left","yanchor":"bottom","text":"4-quarter","showarrow":false,"font":{"size":11,"color":"#ED7D31","family":"Literata, Georgia, serif"}},{"x":"2026-06-01","y":-0.46832075104371595,"text":"<b>-0.5<\/b>","xanchor":"center","yanchor":"top","xshift":0,"showarrow":false,"font":{"size":11,"color":"#4472C4"}}]},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"data":[{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[-0.55677428585053645,0.28174417628792359,-0.59777150781885613,0.23934378908880838,0.37675629626963136,-0.45064967665586764,3.8928914505283352,0.62296294584036627,6.1991017792122793,-0.46832075104371595],"type":"bar","name":"1-quarter","marker":{"color":"#4472C4","line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[3.9079629260514226,1.9054580896686213,0.64031955456032019,-0.63546187228766815,0.29733002433789402,-0.43517765769212069,4.062830751467339,4.4610825144283162,10.520339003311129,10.500720461095092],"type":"scatter","mode":"lines","name":"4-quarter","line":{"color":"#ED7D31","width":2.2000000000000002},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"marker":{"color":"rgba(255,127,14,1)","line":{"color":"rgba(255,127,14,1)"}},"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="chart-foot">
+<span>
+<span class="chart-note">
+Private machinery &amp; equipment, non-dwelling construction and intellectual property.
+<br>
+</span>
+<span class="chart-source">Australian Bureau of Statistics.</span>
+</span>
+<span class="chart-brand">ausvitals</span>
+</div>
+</div>
+<div class="chart-card">
+<div class="chart-title">Real Dwelling Investment</div>
+<div class="chart-meta">
+<span>Percent change</span>
+<span class="chart-through">Through Jun qtr 2026</span>
+</div>
+<div id="htmlwidget-7ad504f3e7c4a47dd4ab" style="width:100%;height:280px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-7ad504f3e7c4a47dd4ab">{"x":{"visdat":{"172be5c281330":["function () ","plotlyVisDat"]},"cur_data":"172be5c281330","attrs":{"172be5c281330":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[1.1506307494081991,1.0101608555262542,1.2581383072320929,1.7899035537405572,2.4213970692843922,-0.016668518724305414,2.028341205890527,0.6399782135076304,1.4612366391557385,1.5762101613548518],"type":"bar","name":"1-quarter","marker":{"color":"#4472C4"},"hovertemplate":"%{y:.1f}","inherit":true},"172be5c281330.1":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[-0.92742053825609627,-1.0160241523455626,-0.072354711738831234,5.3096814790399405,6.6326984032941239,5.548712534459499,6.3515509601181686,5.1500924740361276,4.1643515946216292,5.8238399555432085],"type":"scatter","mode":"lines","name":"4-quarter","line":{"color":"#ED7D31","width":2.2000000000000002},"hovertemplate":"%{y:.1f}","inherit":true}},"layout":{"height":280,"margin":{"b":28,"l":36,"t":26,"r":16},"font":{"family":"Literata, Georgia, serif","size":11,"color":"#222222"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","hovermode":"x unified","hoverlabel":{"font":{"family":"Literata, Georgia, serif"}},"bargap":0.20000000000000001,"showlegend":false,"legend":{"orientation":"h","x":0,"y":-0.14999999999999999,"xanchor":"left","yanchor":"top","font":{"size":11}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false,"zeroline":false,"showline":true,"linecolor":"#BBBBBB","ticks":"outside","tickcolor":"#BBBBBB","tickfont":{"size":11,"color":"#222222"},"hoverformat":"%b qtr %Y","tickvals":["2024-03-01","2024-09-01","2025-03-01","2025-09-01","2026-03-01"],"ticktext":["Mar 2024","Sep","Mar 2025","Sep","Mar 2026"],"tickmode":"array"},"yaxis":{"domain":[0,1],"automargin":true,"title":"","gridcolor":"#EBEBEB","zeroline":true,"zerolinecolor":"#9A9A9A","ticksuffix":"","tickfont":{"size":11,"color":"#222222"}},"annotations":[{"xref":"paper","yref":"paper","x":0.01,"y":1,"xanchor":"left","yanchor":"bottom","text":"1-quarter","showarrow":false,"font":{"size":11,"color":"#4472C4","family":"Literata, Georgia, serif"}},{"xref":"paper","yref":"paper","x":0.17250000000000001,"y":1,"xanchor":"left","yanchor":"bottom","text":"4-quarter","showarrow":false,"font":{"size":11,"color":"#ED7D31","family":"Literata, Georgia, serif"}},{"x":"2026-06-01","y":1.5762101613548518,"text":"<b>1.6<\/b>","xanchor":"center","yanchor":"bottom","xshift":0,"showarrow":false,"font":{"size":11,"color":"#4472C4"}}]},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"data":[{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[1.1506307494081991,1.0101608555262542,1.2581383072320929,1.7899035537405572,2.4213970692843922,-0.016668518724305414,2.028341205890527,0.6399782135076304,1.4612366391557385,1.5762101613548518],"type":"bar","name":"1-quarter","marker":{"color":"#4472C4","line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[-0.92742053825609627,-1.0160241523455626,-0.072354711738831234,5.3096814790399405,6.6326984032941239,5.548712534459499,6.3515509601181686,5.1500924740361276,4.1643515946216292,5.8238399555432085],"type":"scatter","mode":"lines","name":"4-quarter","line":{"color":"#ED7D31","width":2.2000000000000002},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"marker":{"color":"rgba(255,127,14,1)","line":{"color":"rgba(255,127,14,1)"}},"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="chart-foot">
+<span>
+<span class="chart-source">Australian Bureau of Statistics.</span>
+</span>
+<span class="chart-brand">ausvitals</span>
+</div>
+</div>
+<div class="chart-card">
+<div class="chart-title">Real Public Final Demand</div>
+<div class="chart-meta">
+<span>Percent change</span>
+<span class="chart-through">Through Jun qtr 2026</span>
+</div>
+<div id="htmlwidget-e40256ea3d871b7a2773" style="width:100%;height:280px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-e40256ea3d871b7a2773">{"x":{"visdat":{"172be4b03e394":["function () ","plotlyVisDat"]},"cur_data":"172be4b03e394","attrs":{"172be4b03e394":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[1.15500165698732,1.1810198984935072,2.605709311336879,0.022244869453658112,0.070340219089093381,0.20467020187924234,1.522091211999288,0.85912136931041161,-0.52035059439854425,0.19494954098244754],"type":"bar","name":"1-quarter","marker":{"color":"#4472C4"},"hovertemplate":"%{y:.1f}","inherit":true},"172be4b03e394.1":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[4.3547709121479539,3.7246254728044548,4.7179214925728852,5.0399578418962365,3.9136389269314398,2.9109207299595541,1.8240792951997653,2.6760315703453941,2.0699599962787252,2.060058387233199],"type":"scatter","mode":"lines","name":"4-quarter","line":{"color":"#ED7D31","width":2.2000000000000002},"hovertemplate":"%{y:.1f}","inherit":true}},"layout":{"height":280,"margin":{"b":28,"l":36,"t":26,"r":16},"font":{"family":"Literata, Georgia, serif","size":11,"color":"#222222"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","hovermode":"x unified","hoverlabel":{"font":{"family":"Literata, Georgia, serif"}},"bargap":0.20000000000000001,"showlegend":false,"legend":{"orientation":"h","x":0,"y":-0.14999999999999999,"xanchor":"left","yanchor":"top","font":{"size":11}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false,"zeroline":false,"showline":true,"linecolor":"#BBBBBB","ticks":"outside","tickcolor":"#BBBBBB","tickfont":{"size":11,"color":"#222222"},"hoverformat":"%b qtr %Y","tickvals":["2024-03-01","2024-09-01","2025-03-01","2025-09-01","2026-03-01"],"ticktext":["Mar 2024","Sep","Mar 2025","Sep","Mar 2026"],"tickmode":"array"},"yaxis":{"domain":[0,1],"automargin":true,"title":"","gridcolor":"#EBEBEB","zeroline":true,"zerolinecolor":"#9A9A9A","ticksuffix":"","tickfont":{"size":11,"color":"#222222"}},"annotations":[{"xref":"paper","yref":"paper","x":0.01,"y":1,"xanchor":"left","yanchor":"bottom","text":"1-quarter","showarrow":false,"font":{"size":11,"color":"#4472C4","family":"Literata, Georgia, serif"}},{"xref":"paper","yref":"paper","x":0.17250000000000001,"y":1,"xanchor":"left","yanchor":"bottom","text":"4-quarter","showarrow":false,"font":{"size":11,"color":"#ED7D31","family":"Literata, Georgia, serif"}},{"x":"2026-06-01","y":0.19494954098244754,"text":"<b>0.2<\/b>","xanchor":"center","yanchor":"bottom","xshift":0,"showarrow":false,"font":{"size":11,"color":"#4472C4"}}]},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"data":[{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[1.15500165698732,1.1810198984935072,2.605709311336879,0.022244869453658112,0.070340219089093381,0.20467020187924234,1.522091211999288,0.85912136931041161,-0.52035059439854425,0.19494954098244754],"type":"bar","name":"1-quarter","marker":{"color":"#4472C4","line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[4.3547709121479539,3.7246254728044548,4.7179214925728852,5.0399578418962365,3.9136389269314398,2.9109207299595541,1.8240792951997653,2.6760315703453941,2.0699599962787252,2.060058387233199],"type":"scatter","mode":"lines","name":"4-quarter","line":{"color":"#ED7D31","width":2.2000000000000002},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"marker":{"color":"rgba(255,127,14,1)","line":{"color":"rgba(255,127,14,1)"}},"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="chart-foot">
+<span>
+<span class="chart-note">
+Government consumption and public investment.
+<br>
+</span>
+<span class="chart-source">Australian Bureau of Statistics.</span>
+</span>
+<span class="chart-brand">ausvitals</span>
+</div>
+</div>
+<div class="chart-card">
+<div class="chart-title">Contribution of Net Exports to Real GDP Growth</div>
+<div class="chart-meta">
+<span>Percentage points</span>
+<span class="chart-through">Through Jun qtr 2026</span>
+</div>
+<div id="htmlwidget-653427253604793dd337" style="width:100%;height:280px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-653427253604793dd337">{"x":{"visdat":{"172be6c523005":["function () ","plotlyVisDat"]},"cur_data":"172be6c523005","attrs":{"172be6c523005":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[-0.60000000000000009,-0.29999999999999999,0,0,-0.10000000000000001,-0.10000000000000003,-0.099999999999999978,0,-0.80000000000000004,0.10000000000000001],"type":"bar","name":"Net exports","marker":{"color":"#4472C4"},"hovertemplate":"%{y:.1f}","inherit":true}},"layout":{"height":280,"margin":{"b":28,"l":36,"t":26,"r":16},"font":{"family":"Literata, Georgia, serif","size":11,"color":"#222222"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","hovermode":"x unified","hoverlabel":{"font":{"family":"Literata, Georgia, serif"}},"bargap":0.20000000000000001,"showlegend":false,"legend":{"orientation":"h","x":0,"y":-0.14999999999999999,"xanchor":"left","yanchor":"top","font":{"size":11}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false,"zeroline":false,"showline":true,"linecolor":"#BBBBBB","ticks":"outside","tickcolor":"#BBBBBB","tickfont":{"size":11,"color":"#222222"},"hoverformat":"%b qtr %Y","tickvals":["2024-03-01","2024-09-01","2025-03-01","2025-09-01","2026-03-01"],"ticktext":["Mar 2024","Sep","Mar 2025","Sep","Mar 2026"],"tickmode":"array"},"yaxis":{"domain":[0,1],"automargin":true,"title":"","gridcolor":"#EBEBEB","zeroline":true,"zerolinecolor":"#9A9A9A","ticksuffix":"","tickfont":{"size":11,"color":"#222222"}},"annotations":[{"x":"2026-06-01","y":0.10000000000000001,"text":"<b>0.1<\/b>","xanchor":"center","yanchor":"bottom","xshift":0,"showarrow":false,"font":{"size":11,"color":"#4472C4"}}]},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"data":[{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[-0.60000000000000009,-0.29999999999999999,0,0,-0.10000000000000001,-0.10000000000000003,-0.099999999999999978,0,-0.80000000000000004,0.10000000000000001],"type":"bar","name":"Net exports","marker":{"color":"#4472C4","line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="chart-foot">
+<span>
+<span class="chart-source">Australian Bureau of Statistics.</span>
+</span>
+<span class="chart-brand">ausvitals</span>
+</div>
+</div>
+<div class="chart-card">
+<div class="chart-title">Terms of Trade</div>
+<div class="chart-meta">
+<span>Index</span>
+<span class="chart-through">Through Jun qtr 2026</span>
+</div>
+<div id="htmlwidget-fad2637bd23c1b6780f4" style="width:100%;height:280px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-fad2637bd23c1b6780f4">{"x":{"visdat":{"172be7cecfd2":["function () ","plotlyVisDat"]},"cur_data":"172be7cecfd2","attrs":{"172be7cecfd2":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[76.5,73.900000000000006,72.400000000000006,69.299999999999997,67.799999999999997,69.900000000000006,73.09999999999998,81,84.099999999999994,80.5,80.700000000000003,80.5,81.700000000000003,82.099999999999994,83.400000000000006,85.099999999999994,86.099999999999994,89,89.799999999999997,85,85,86.400000000000006,87.299999999999997,90.299999999999997,96.700000000000003,106.5,106.59999999999999,98.5,106.8,115.8,110,106.3,108.40000000000001,102.2,99.200000000000003,101.59999999999999,100.90000000000001,98.400000000000006,95.5,96.700000000000003,96.099999999999994,95.299999999999997,95.200000000000003,95.299999999999997,96.299999999999997,94.799999999999997],"type":"scatter","mode":"lines","name":"Terms of trade","line":{"color":"#4472C4","width":2},"hovertemplate":"%{y:.1f}","connectgaps":false,"inherit":true}},"layout":{"height":280,"margin":{"b":28,"l":36,"t":26,"r":40},"font":{"family":"Literata, Georgia, serif","size":11,"color":"#222222"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","hovermode":"x unified","hoverlabel":{"font":{"family":"Literata, Georgia, serif"}},"bargap":0.20000000000000001,"showlegend":false,"legend":{"orientation":"h","x":0,"y":-0.14999999999999999,"xanchor":"left","yanchor":"top","font":{"size":11}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false,"zeroline":false,"showline":true,"linecolor":"#BBBBBB","ticks":"outside","tickcolor":"#BBBBBB","tickfont":{"size":11,"color":"#222222"},"hoverformat":"%b qtr %Y","tickvals":["2016-03-01","2018-03-01","2020-03-01","2022-03-01","2024-03-01","2026-03-01"],"ticktext":["2016","2018","2020","2022","2024","2026"],"tickmode":"array","range":["2015-02-19","2026-06-11"]},"yaxis":{"domain":[0,1],"automargin":true,"title":"","gridcolor":"#EBEBEB","zeroline":true,"zerolinecolor":"#9A9A9A","ticksuffix":"","tickfont":{"size":11,"color":"#222222"}},"annotations":[{"x":"2026-06-01","y":94.799999999999997,"text":"<b>94.8<\/b>","xanchor":"left","yanchor":"middle","xshift":4,"showarrow":false,"font":{"size":11,"color":"#4472C4"}}]},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"data":[{"x":["2015-03-01","2015-06-01","2015-09-01","2015-12-01","2016-03-01","2016-06-01","2016-09-01","2016-12-01","2017-03-01","2017-06-01","2017-09-01","2017-12-01","2018-03-01","2018-06-01","2018-09-01","2018-12-01","2019-03-01","2019-06-01","2019-09-01","2019-12-01","2020-03-01","2020-06-01","2020-09-01","2020-12-01","2021-03-01","2021-06-01","2021-09-01","2021-12-01","2022-03-01","2022-06-01","2022-09-01","2022-12-01","2023-03-01","2023-06-01","2023-09-01","2023-12-01","2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[76.5,73.900000000000006,72.400000000000006,69.299999999999997,67.799999999999997,69.900000000000006,73.09999999999998,81,84.099999999999994,80.5,80.700000000000003,80.5,81.700000000000003,82.099999999999994,83.400000000000006,85.099999999999994,86.099999999999994,89,89.799999999999997,85,85,86.400000000000006,87.299999999999997,90.299999999999997,96.700000000000003,106.5,106.59999999999999,98.5,106.8,115.8,110,106.3,108.40000000000001,102.2,99.200000000000003,101.59999999999999,100.90000000000001,98.400000000000006,95.5,96.700000000000003,96.099999999999994,95.299999999999997,95.200000000000003,95.299999999999997,96.299999999999997,94.799999999999997],"type":"scatter","mode":"lines","name":"Terms of trade","line":{"color":"#4472C4","width":2},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"connectgaps":false,"marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="chart-foot">
+<span>
+<span class="chart-source">Australian Bureau of Statistics.</span>
+</span>
+<span class="chart-brand">ausvitals</span>
+</div>
+</div>
+<div class="chart-card">
+<div class="chart-title">Household Saving Ratio</div>
+<div class="chart-meta">
+<span>Percent of household net disposable income</span>
+<span class="chart-through">Through Jun qtr 2026</span>
+</div>
+<div id="htmlwidget-68f4eab21c0e2595f158" style="width:100%;height:280px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-68f4eab21c0e2595f158">{"x":{"visdat":{"172be1aade7ff":["function () ","plotlyVisDat"]},"cur_data":"172be1aade7ff","attrs":{"172be1aade7ff":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[7.2000000000000002,7.5,6.7999999999999998,5.2999999999999998,5.2000000000000002,5.5999999999999996,5.5999999999999996,5.0999999999999996,5.2000000000000002,4.5,4.2000000000000002,4.7000000000000002,4.4000000000000004,4.4000000000000004,4.7000000000000002,5.4000000000000004,5.5,4.7000000000000002,7.0999999999999996,6.2000000000000002,8.5999999999999996,23.300000000000001,20.100000000000001,13.9,13.800000000000001,11.5,20.100000000000001,12.9,11.199999999999999,8.5,7.7999999999999998,4.0999999999999996,2.2999999999999998,2,1.8,3.3999999999999999,2.7999999999999998,3.2000000000000002,4.9000000000000004,5.5,6.7999999999999998,5.9000000000000004,6.0999999999999996,7.2000000000000002,6.4000000000000004,6.5],"type":"scatter","mode":"lines","name":"Saving ratio","line":{"color":"#4472C4","width":2},"hovertemplate":"%{y:.1f}","connectgaps":false,"inherit":true}},"layout":{"height":280,"margin":{"b":28,"l":36,"t":26,"r":40},"font":{"family":"Literata, Georgia, serif","size":11,"color":"#222222"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","hovermode":"x unified","hoverlabel":{"font":{"family":"Literata, Georgia, serif"}},"bargap":0.20000000000000001,"showlegend":false,"legend":{"orientation":"h","x":0,"y":-0.14999999999999999,"xanchor":"left","yanchor":"top","font":{"size":11}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false,"zeroline":false,"showline":true,"linecolor":"#BBBBBB","ticks":"outside","tickcolor":"#BBBBBB","tickfont":{"size":11,"color":"#222222"},"hoverformat":"%b qtr %Y","tickvals":["2016-03-01","2018-03-01","2020-03-01","2022-03-01","2024-03-01","2026-03-01"],"ticktext":["2016","2018","2020","2022","2024","2026"],"tickmode":"array","range":["2015-02-19","2026-06-11"]},"yaxis":{"domain":[0,1],"automargin":true,"title":"","gridcolor":"#EBEBEB","zeroline":true,"zerolinecolor":"#9A9A9A","ticksuffix":"","tickfont":{"size":11,"color":"#222222"}},"annotations":[{"x":"2026-06-01","y":6.5,"text":"<b>6.5<\/b>","xanchor":"left","yanchor":"middle","xshift":4,"showarrow":false,"font":{"size":11,"color":"#4472C4"}}]},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"data":[{"x":["2015-03-01","2015-06-01","2015-09-01","2015-12-01","2016-03-01","2016-06-01","2016-09-01","2016-12-01","2017-03-01","2017-06-01","2017-09-01","2017-12-01","2018-03-01","2018-06-01","2018-09-01","2018-12-01","2019-03-01","2019-06-01","2019-09-01","2019-12-01","2020-03-01","2020-06-01","2020-09-01","2020-12-01","2021-03-01","2021-06-01","2021-09-01","2021-12-01","2022-03-01","2022-06-01","2022-09-01","2022-12-01","2023-03-01","2023-06-01","2023-09-01","2023-12-01","2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[7.2000000000000002,7.5,6.7999999999999998,5.2999999999999998,5.2000000000000002,5.5999999999999996,5.5999999999999996,5.0999999999999996,5.2000000000000002,4.5,4.2000000000000002,4.7000000000000002,4.4000000000000004,4.4000000000000004,4.7000000000000002,5.4000000000000004,5.5,4.7000000000000002,7.0999999999999996,6.2000000000000002,8.5999999999999996,23.300000000000001,20.100000000000001,13.9,13.800000000000001,11.5,20.100000000000001,12.9,11.199999999999999,8.5,7.7999999999999998,4.0999999999999996,2.2999999999999998,2,1.8,3.3999999999999999,2.7999999999999998,3.2000000000000002,4.9000000000000004,5.5,6.7999999999999998,5.9000000000000004,6.0999999999999996,7.2000000000000002,6.4000000000000004,6.5],"type":"scatter","mode":"lines","name":"Saving ratio","line":{"color":"#4472C4","width":2},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"connectgaps":false,"marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="chart-foot">
+<span>
+<span class="chart-source">Australian Bureau of Statistics.</span>
+</span>
+<span class="chart-brand">ausvitals</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="productivity" class="level2">
+<h2 class="anchored" data-anchor-id="productivity">Productivity</h2>
+<div class="card-grid">
+<div class="table-card">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<div id="oalcxpyxoq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#oalcxpyxoq table {
+  font-family: Literata, Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#oalcxpyxoq thead, #oalcxpyxoq tbody, #oalcxpyxoq tfoot, #oalcxpyxoq tr, #oalcxpyxoq td, #oalcxpyxoq th {
+  border-style: none;
+}
+
+#oalcxpyxoq p {
+  margin: 0;
+  padding: 0;
+}
+
+#oalcxpyxoq .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 14px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#oalcxpyxoq .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#oalcxpyxoq .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#oalcxpyxoq .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#oalcxpyxoq .gt_heading {
+  background-color: #FFFFFF;
+  text-align: left;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#oalcxpyxoq .gt_bottom_border {
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#oalcxpyxoq .gt_col_headings {
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 1.5px;
+  border-bottom-color: #222222;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#oalcxpyxoq .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: 600;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#oalcxpyxoq .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: 600;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#oalcxpyxoq .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#oalcxpyxoq .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#oalcxpyxoq .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 1.5px;
+  border-bottom-color: #222222;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#oalcxpyxoq .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#oalcxpyxoq .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: rgba(255, 255, 255, 0);
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-color: #DDDDDD;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#oalcxpyxoq .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: rgba(255, 255, 255, 0);
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-color: #DDDDDD;
+  vertical-align: middle;
+}
+
+#oalcxpyxoq .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#oalcxpyxoq .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#oalcxpyxoq .gt_row {
+  padding-top: 5px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: none;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#oalcxpyxoq .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#oalcxpyxoq .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#oalcxpyxoq .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#oalcxpyxoq .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#oalcxpyxoq .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#oalcxpyxoq .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#oalcxpyxoq .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#oalcxpyxoq .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#oalcxpyxoq .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#oalcxpyxoq .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#oalcxpyxoq .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#oalcxpyxoq .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#oalcxpyxoq .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 1.5px;
+  border-bottom-color: #222222;
+}
+
+#oalcxpyxoq .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#oalcxpyxoq .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#oalcxpyxoq .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#oalcxpyxoq .gt_sourcenote {
+  font-size: 12px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#oalcxpyxoq .gt_left {
+  text-align: left;
+}
+
+#oalcxpyxoq .gt_center {
+  text-align: center;
+}
+
+#oalcxpyxoq .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#oalcxpyxoq .gt_font_normal {
+  font-weight: normal;
+}
+
+#oalcxpyxoq .gt_font_bold {
+  font-weight: bold;
+}
+
+#oalcxpyxoq .gt_font_italic {
+  font-style: italic;
+}
+
+#oalcxpyxoq .gt_super {
+  font-size: 65%;
+}
+
+#oalcxpyxoq .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#oalcxpyxoq .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#oalcxpyxoq .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#oalcxpyxoq .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#oalcxpyxoq .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#oalcxpyxoq .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#oalcxpyxoq .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#oalcxpyxoq .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#oalcxpyxoq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table table table-sm table-striped small" data-quarto-postprocess="true" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+<thead>
+<tr class="header gt_heading">
+<th colspan="3" class="gt_heading gt_title gt_font_normal gt_bottom_border"><strong>Whole economy · through Jun qtr 2026</strong></th>
+</tr>
+<tr class="odd gt_col_headings">
+<th id="label" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Productivity &amp; costs</th>
+<th id="latest" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">1-qtr</th>
+<th id="year" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">4-qtr</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">GDP per hour worked</td>
+<td class="gt_row gt_right" headers="latest">0.0</td>
+<td class="gt_row gt_right" headers="year" style="color: #C00000">−0.2</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">Market sector GVA per hour</td>
+<td class="gt_row gt_right" headers="latest">0.2</td>
+<td class="gt_row gt_right" headers="year" style="color: #C00000">−0.2</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">Hours worked</td>
+<td class="gt_row gt_right" headers="latest">0.4</td>
+<td class="gt_row gt_right" headers="year">2.3</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">Compensation per hour</td>
+<td class="gt_row gt_right" headers="latest">1.2</td>
+<td class="gt_row gt_right" headers="year">3.3</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">Unit labour costs</td>
+<td class="gt_row gt_right" headers="latest">1.2</td>
+<td class="gt_row gt_right" headers="year">3.6</td>
+</tr>
+</tbody><tfoot class="gt_sourcenotes">
+<tr class="odd">
+<td colspan="3" class="gt_sourcenote">Unit labour costs are compensation per hour divided by GDP per hour worked (AusVitals calculation).</td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="chart-card">
+<div class="chart-title">Labour Productivity</div>
+<div class="chart-meta">
+<span>GDP per hour worked, index (Dec qtr 2019 = 100)</span>
+<span class="chart-through">Through Jun qtr 2026</span>
+</div>
+<div id="htmlwidget-f49443db962ae8263457" style="width:100%;height:280px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-f49443db962ae8263457">{"x":{"visdat":{"172bebab1cf":["function () ","plotlyVisDat"]},"cur_data":"172bebab1cf","attrs":{"172bebab1cf":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":{},"type":"scatter","mode":"lines","name":"Actual","line":{"color":"#4472C4","width":2.2000000000000002},"hovertemplate":"%{y:.1f}","inherit":true},"172bebab1cf.1":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":{},"type":"scatter","mode":"lines","name":"2010s trend","line":{"color":"#ED7D31","width":2,"dash":"dot"},"hovertemplate":"%{y:.1f}","inherit":true}},"layout":{"height":280,"margin":{"b":10,"l":36,"t":26,"r":16},"font":{"family":"Literata, Georgia, serif","size":11,"color":"#222222"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","hovermode":"x unified","hoverlabel":{"font":{"family":"Literata, Georgia, serif"}},"bargap":0.20000000000000001,"showlegend":true,"legend":{"orientation":"h","x":0,"y":-0.14999999999999999,"xanchor":"left","yanchor":"top","font":{"size":11}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false,"zeroline":false,"showline":true,"linecolor":"#BBBBBB","ticks":"outside","tickcolor":"#BBBBBB","tickfont":{"size":11,"color":"#222222"},"hoverformat":"%b qtr %Y","tickvals":["2010-03-01","2015-03-01","2020-03-01","2025-03-01"],"ticktext":["2010","2015","2020","2025"],"tickmode":"array"},"yaxis":{"domain":[0,1],"automargin":true,"title":"","gridcolor":"#EBEBEB","zeroline":true,"zerolinecolor":"#9A9A9A","ticksuffix":"","tickfont":{"size":11,"color":"#222222"}},"annotations":[{"x":"2026-06-01","y":99.899799599198403,"text":"Jun qtr 2026: 8.8%<br>below 2010s trend","showarrow":true,"arrowcolor":"#888888","ax":-60,"ay":40,"font":{"size":12},"bgcolor":"rgba(255,255,255,0.85)"}]},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"data":[{"x":["2009-12-01","2010-03-01","2010-06-01","2010-09-01","2010-12-01","2011-03-01","2011-06-01","2011-09-01","2011-12-01","2012-03-01","2012-06-01","2012-09-01","2012-12-01","2013-03-01","2013-06-01","2013-09-01","2013-12-01","2014-03-01","2014-06-01","2014-09-01","2014-12-01","2015-03-01","2015-06-01","2015-09-01","2015-12-01","2016-03-01","2016-06-01","2016-09-01","2016-12-01","2017-03-01","2017-06-01","2017-09-01","2017-12-01","2018-03-01","2018-06-01","2018-09-01","2018-12-01","2019-03-01","2019-06-01","2019-09-01","2019-12-01","2020-03-01","2020-06-01","2020-09-01","2020-12-01","2021-03-01","2021-06-01","2021-09-01","2021-12-01","2022-03-01","2022-06-01","2022-09-01","2022-12-01","2023-03-01","2023-06-01","2023-09-01","2023-12-01","2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[89.979959919839686,90.180360721442881,89.579158316633283,89.879759519038089,89.879759519038089,88.677354709418836,90.280561122244478,91.182364729458925,91.583166332665343,92.184368737474955,93.086172344689388,93.687374749499,93.787575150300597,94.188376753507015,93.987975951903806,94.589178356713433,95.69138276553106,96.593186372745492,96.392785571142298,96.69338677354709,97.194388777555119,97.194388777555119,96.993987975951896,97.394789579158328,97.494989979959925,98.096192384769537,98.897795591182373,98.496993987975955,99.298597194388776,98.496993987975955,98.296593186372732,98.697394789579164,98.396793587174358,99.298597194388776,99.298597194388776,99.198396793587179,99.198396793587179,98.797595190380761,99.198396793587179,99.298597194388776,100,101.10220440881766,102.40480961923848,101.50300601202404,102.10420841683367,103.5070140280561,102.50501002004009,103.3066132264529,104.50901803607215,105.21042084168337,102.8056112224449,101.50300601202404,100.30060120240481,99.899799599198403,98.797595190380761,99.799599198396791,100.30060120240481,100.70140280561122,99.899799599198403,99.298597194388776,99.398797595190388,99.699398797595194,100.10020040080161,100.50100200400803,100.50100200400803,99.899799599198403,99.899799599198403],"type":"scatter","mode":"lines","name":"Actual","line":{"color":"#4472C4","width":2.2000000000000002},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2009-12-01","2010-03-01","2010-06-01","2010-09-01","2010-12-01","2011-03-01","2011-06-01","2011-09-01","2011-12-01","2012-03-01","2012-06-01","2012-09-01","2012-12-01","2013-03-01","2013-06-01","2013-09-01","2013-12-01","2014-03-01","2014-06-01","2014-09-01","2014-12-01","2015-03-01","2015-06-01","2015-09-01","2015-12-01","2016-03-01","2016-06-01","2016-09-01","2016-12-01","2017-03-01","2017-06-01","2017-09-01","2017-12-01","2018-03-01","2018-06-01","2018-09-01","2018-12-01","2019-03-01","2019-06-01","2019-09-01","2019-12-01","2020-03-01","2020-06-01","2020-09-01","2020-12-01","2021-03-01","2021-06-01","2021-09-01","2021-12-01","2022-03-01","2022-06-01","2022-09-01","2022-12-01","2023-03-01","2023-06-01","2023-09-01","2023-12-01","2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[90.05860596767414,90.32681637461296,90.595825559432143,90.86563590103313,91.136249785402143,91.407669605631071,91.679897761939145,91.952936661693585,92.226788719431383,92.501456356880468,92.77694200298086,93.053248093906632,93.330377073087192,93.608331391228688,93.887113506336235,94.166725883734983,94.44717099609251,94.728451323440396,95.010569353196004,95.293527580184872,95.577328506662596,95.861974642336634,96.147468504389181,96.433812617498688,96.721009513862796,97.009061733220477,97.297971822874217,97.587742337713138,97.878375840235194,98.169874900569695,98.462242096500603,98.755480013488594,99.049591244694597,99.344578391002401,99.64044406104145,99.93719087121039,100.23482144569998,100.533338416516,100.83274442350317,101.13304211436778,101.4342341447017,101.73632317800569,102.03931188571252,102.3432029472113,102.64799904987079,102.95370288906297,103.26031716818744,103.56784459869469,103.8762879001106,104.18564980006032,104.49593303429207,104.80714034670184,105.11927448935749,105.43233822252272,105.74633431468213,106.06126554256502,106.37713469117054,106.69394455379206,107.0116979320416,107.33039763587514,107.6500464836172,107.97064730198551,108.29220292611663,108.61471619959026,108.9381899744551,109.26262711125372,109.58803047904762],"type":"scatter","mode":"lines","name":"2010s trend","line":{"color":"#ED7D31","width":2,"dash":"dot"},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"marker":{"color":"rgba(255,127,14,1)","line":{"color":"rgba(255,127,14,1)"}},"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="chart-foot">
+<span>
+<span class="chart-note">
+Trend is a log-linear fit over Dec qtr 2009 to Dec qtr 2019.
+<br>
+</span>
+<span class="chart-source">Australian Bureau of Statistics; AusVitals calculations.</span>
+</span>
+<span class="chart-brand">ausvitals</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="chart-grid">
+<div class="chart-card">
+<div class="chart-title">Labour Productivity Growth</div>
+<div class="chart-meta">
+<span>GDP per hour worked, percent change</span>
+<span class="chart-through">Through Jun qtr 2026</span>
+</div>
+<div id="htmlwidget-9d1698c470123e9b2e39" style="width:100%;height:280px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-9d1698c470123e9b2e39">{"x":{"visdat":{"172bef2cd890":["function () ","plotlyVisDat"]},"cur_data":"172bef2cd890","attrs":{"172bef2cd890":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[0.40000000000000002,-0.80000000000000004,-0.59999999999999998,0.10000000000000001,0.29999999999999999,0.5,0.29999999999999999,0,-0.59999999999999998,0],"type":"bar","name":"1-quarter","marker":{"color":"#4472C4"},"hovertemplate":"%{y:.1f}","inherit":true},"172bef2cd890.1":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[0.80240722166500245,1.1156186612576224,-0.5020080321285092,-0.89910089910089086,-0.99502487562188602,0.20060180541625616,1.2108980827447047,1.1088709677419262,0.20100502512563345,-0.20020020020020679],"type":"scatter","mode":"lines","name":"4-quarter","line":{"color":"#ED7D31","width":2.2000000000000002},"hovertemplate":"%{y:.1f}","inherit":true}},"layout":{"height":280,"margin":{"b":28,"l":36,"t":26,"r":16},"font":{"family":"Literata, Georgia, serif","size":11,"color":"#222222"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","hovermode":"x unified","hoverlabel":{"font":{"family":"Literata, Georgia, serif"}},"bargap":0.20000000000000001,"showlegend":false,"legend":{"orientation":"h","x":0,"y":-0.14999999999999999,"xanchor":"left","yanchor":"top","font":{"size":11}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false,"zeroline":false,"showline":true,"linecolor":"#BBBBBB","ticks":"outside","tickcolor":"#BBBBBB","tickfont":{"size":11,"color":"#222222"},"hoverformat":"%b qtr %Y","tickvals":["2024-03-01","2024-09-01","2025-03-01","2025-09-01","2026-03-01"],"ticktext":["Mar 2024","Sep","Mar 2025","Sep","Mar 2026"],"tickmode":"array"},"yaxis":{"domain":[0,1],"automargin":true,"title":"","gridcolor":"#EBEBEB","zeroline":true,"zerolinecolor":"#9A9A9A","ticksuffix":"","tickfont":{"size":11,"color":"#222222"}},"annotations":[{"xref":"paper","yref":"paper","x":0.01,"y":1,"xanchor":"left","yanchor":"bottom","text":"1-quarter","showarrow":false,"font":{"size":11,"color":"#4472C4","family":"Literata, Georgia, serif"}},{"xref":"paper","yref":"paper","x":0.17250000000000001,"y":1,"xanchor":"left","yanchor":"bottom","text":"4-quarter","showarrow":false,"font":{"size":11,"color":"#ED7D31","family":"Literata, Georgia, serif"}},{"x":"2026-06-01","y":0,"text":"<b>0.0<\/b>","xanchor":"center","yanchor":"bottom","xshift":0,"showarrow":false,"font":{"size":11,"color":"#4472C4"}}]},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"data":[{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[0.40000000000000002,-0.80000000000000004,-0.59999999999999998,0.10000000000000001,0.29999999999999999,0.5,0.29999999999999999,0,-0.59999999999999998,0],"type":"bar","name":"1-quarter","marker":{"color":"#4472C4","line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[0.80240722166500245,1.1156186612576224,-0.5020080321285092,-0.89910089910089086,-0.99502487562188602,0.20060180541625616,1.2108980827447047,1.1088709677419262,0.20100502512563345,-0.20020020020020679],"type":"scatter","mode":"lines","name":"4-quarter","line":{"color":"#ED7D31","width":2.2000000000000002},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"marker":{"color":"rgba(255,127,14,1)","line":{"color":"rgba(255,127,14,1)"}},"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="chart-foot">
+<span>
+<span class="chart-source">Australian Bureau of Statistics.</span>
+</span>
+<span class="chart-brand">ausvitals</span>
+</div>
+</div>
+<div class="chart-card">
+<div class="chart-title">Unit Labour Costs</div>
+<div class="chart-meta">
+<span>Percent change</span>
+<span class="chart-through">Through Jun qtr 2026</span>
+</div>
+<div id="htmlwidget-b6d7414385503e17cefb" style="width:100%;height:280px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-b6d7414385503e17cefb">{"x":{"visdat":{"172be493dddb8":["function () ","plotlyVisDat"]},"cur_data":"172be493dddb8","attrs":{"172be493dddb8":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[0.44464647995217099,1.4789334446291713,0.60544904137238564,1.7306787634408627,0.84070105025948472,1.0500792054190189,0.87202507310604194,0.47244094488188004,0.91717157742821076,1.2499999999999956],"type":"bar","name":"1-quarter","marker":{"color":"#4472C4"},"hovertemplate":"%{y:.1f}","inherit":true},"172be493dddb8.1":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[5.7702542742459562,5.5836548792284058,4.3299732191802498,4.3220552917416999,4.7333985363056774,4.2907907907907994,4.5671319375207631,3.2738119520326014,3.3521275801514649,3.5566028228225299],"type":"scatter","mode":"lines","name":"4-quarter","line":{"color":"#ED7D31","width":2.2000000000000002},"hovertemplate":"%{y:.1f}","inherit":true}},"layout":{"height":280,"margin":{"b":28,"l":36,"t":26,"r":16},"font":{"family":"Literata, Georgia, serif","size":11,"color":"#222222"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","hovermode":"x unified","hoverlabel":{"font":{"family":"Literata, Georgia, serif"}},"bargap":0.20000000000000001,"showlegend":false,"legend":{"orientation":"h","x":0,"y":-0.14999999999999999,"xanchor":"left","yanchor":"top","font":{"size":11}},"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false,"zeroline":false,"showline":true,"linecolor":"#BBBBBB","ticks":"outside","tickcolor":"#BBBBBB","tickfont":{"size":11,"color":"#222222"},"hoverformat":"%b qtr %Y","tickvals":["2024-03-01","2024-09-01","2025-03-01","2025-09-01","2026-03-01"],"ticktext":["Mar 2024","Sep","Mar 2025","Sep","Mar 2026"],"tickmode":"array"},"yaxis":{"domain":[0,1],"automargin":true,"title":"","gridcolor":"#EBEBEB","zeroline":true,"zerolinecolor":"#9A9A9A","ticksuffix":"","tickfont":{"size":11,"color":"#222222"}},"annotations":[{"xref":"paper","yref":"paper","x":0.01,"y":1,"xanchor":"left","yanchor":"bottom","text":"1-quarter","showarrow":false,"font":{"size":11,"color":"#4472C4","family":"Literata, Georgia, serif"}},{"xref":"paper","yref":"paper","x":0.17250000000000001,"y":1,"xanchor":"left","yanchor":"bottom","text":"4-quarter","showarrow":false,"font":{"size":11,"color":"#ED7D31","family":"Literata, Georgia, serif"}},{"x":"2026-06-01","y":1.2499999999999956,"text":"<b>1.2<\/b>","xanchor":"center","yanchor":"bottom","xshift":0,"showarrow":false,"font":{"size":11,"color":"#4472C4"}}]},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"data":[{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[0.44464647995217099,1.4789334446291713,0.60544904137238564,1.7306787634408627,0.84070105025948472,1.0500792054190189,0.87202507310604194,0.47244094488188004,0.91717157742821076,1.2499999999999956],"type":"bar","name":"1-quarter","marker":{"color":"#4472C4","line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024-03-01","2024-06-01","2024-09-01","2024-12-01","2025-03-01","2025-06-01","2025-09-01","2025-12-01","2026-03-01","2026-06-01"],"y":[5.7702542742459562,5.5836548792284058,4.3299732191802498,4.3220552917416999,4.7333985363056774,4.2907907907907994,4.5671319375207631,3.2738119520326014,3.3521275801514649,3.5566028228225299],"type":"scatter","mode":"lines","name":"4-quarter","line":{"color":"#ED7D31","width":2.2000000000000002},"hovertemplate":["%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}","%{y:.1f}"],"marker":{"color":"rgba(255,127,14,1)","line":{"color":"rgba(255,127,14,1)"}},"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="chart-foot">
+<span>
+<span class="chart-source">Australian Bureau of Statistics.</span>
+</span>
+<span class="chart-brand">ausvitals</span>
+</div>
+</div>
+<div class="chart-card full">
+<div class="chart-title">Productivity Growth by Decade</div>
+<div class="chart-meta">
+<span>GDP per hour worked, average annual percent change</span>
+</div>
+<div id="htmlwidget-a49dc40df3a8a18f49f9" style="width:100%;height:340px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-a49dc40df3a8a18f49f9">{"x":{"visdat":{"172be7ca78098":["function () ","plotlyVisDat"]},"cur_data":"172be7ca78098","attrs":{"172be7ca78098":{"x":{},"y":{},"marker":{"color":["#4472C4","#4472C4","#4472C4","#4472C4","#C00000"]},"text":{},"textposition":"outside","cliponaxis":false,"textfont":{"size":13,"family":"Literata, Georgia, serif"},"hovertemplate":"%{x}: %{y:.2f}% a year<extra><\/extra>","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":340,"margin":{"b":40,"l":36,"t":40,"r":16},"font":{"family":"Literata, Georgia, serif","size":12,"color":"#222222"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","xaxis":{"domain":[0,1],"automargin":true,"title":"","categoryorder":"array","categoryarray":["1980s","1990s","2000s","2010s","Since 2019"],"type":"category"},"yaxis":{"domain":[0,1],"automargin":true,"title":"","gridcolor":"#EBEBEB","zerolinecolor":"#9A9A9A","ticksuffix":"%"},"shapes":[{"type":"line","xref":"paper","x0":0,"x1":1,"y0":1.2612937855240203,"y1":1.2612937855240203,"line":{"color":"#222222","width":1.5,"dash":"dot"}}],"annotations":[{"xref":"paper","x":0.5,"y":1.2612937855240203,"yanchor":"bottom","showarrow":false,"text":"1979–2026 average","font":{"size":12}}],"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"data":[{"x":["1980s","1990s","2000s","2010s","Since 2019"],"y":[1.0591751203291366,2.309173633231465,1.4317428707728785,1.061425655922088,-0.015425235888522071],"marker":{"color":["#4472C4","#4472C4","#4472C4","#4472C4","#C00000"],"line":{"color":"rgba(31,119,180,1)"}},"text":["1.1","2.3","1.4","1.1","0.0"],"textposition":["outside","outside","outside","outside","outside"],"cliponaxis":false,"textfont":{"size":13,"family":"Literata, Georgia, serif"},"hovertemplate":["%{x}: %{y:.2f}% a year<extra><\/extra>","%{x}: %{y:.2f}% a year<extra><\/extra>","%{x}: %{y:.2f}% a year<extra><\/extra>","%{x}: %{y:.2f}% a year<extra><\/extra>","%{x}: %{y:.2f}% a year<extra><\/extra>"],"type":"bar","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="chart-foot">
+<span>
+<span class="chart-note">
+Periods run December quarter to December quarter; the latest runs to the most recent quarter.
+<br>
+</span>
+<span class="chart-source">Australian Bureau of Statistics; AusVitals calculations.</span>
+</span>
+<span class="chart-brand">ausvitals</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Data from the Australian Bureau of Statistics; AusVitals calculations. Built with R and Quarto.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
